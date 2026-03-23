@@ -1,0 +1,115 @@
+{
+  "name": "@svrn/nerve",
+  "version": "0.1.0",
+  "description": "Universal Sensor Fusion Engine — fuses device sensors into high-level contextual signals: activity detection, environment mapping, spatial awareness, attention estimation, and emotional arousal proxy.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Aaron Miller",
+  "types": "index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "exports": {
+    ".": {
+      "browser": "./dist/nerve.esm.js",
+      "import": "./dist/nerve.esm.js",
+      "require": "./dist/nerve.cjs.js"
+    },
+    "./context": {
+      "import": "./src/processors/ContextDetector.js"
+    },
+    "./environment": {
+      "import": "./src/processors/EnvironmentMapper.js"
+    },
+    "./spatial": {
+      "import": "./src/processors/SpatialAwareness.js"
+    },
+    "./attention": {
+      "import": "./src/processors/AttentionEstimator.js"
+    },
+    "./arousal": {
+      "import": "./src/processors/ArousalProxy.js"
+    },
+    "./math/kalman": {
+      "import": "./src/math/kalman.js"
+    },
+    "./math/ekf": {
+      "import": "./src/math/extendedKalman.js"
+    },
+    "./math/complementary": {
+      "import": "./src/math/complementaryFilter.js"
+    },
+    "./math/dsp": {
+      "import": "./src/math/dsp.js"
+    },
+    "./math/statistics": {
+      "import": "./src/math/statistics.js"
+    },
+    "./fusion": {
+      "import": "./src/fusion/pipeline.js"
+    },
+    "./sensors": {
+      "import": "./src/sensors/registry.js"
+    },
+    "./react": {
+      "import": "./src/integrations/react.js"
+    },
+    "./react-native": {
+      "import": "./src/integrations/react-native.js"
+    }
+  },
+  "main": "dist/nerve.cjs.js",
+  "module": "dist/nerve.esm.js",
+  "files": [
+    "dist/",
+    "src/",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "build": "rollup -c rollup.config.js",
+    "dev": "rollup -c rollup.config.js --watch",
+    "test": "node --experimental-vm-modules ./node_modules/jest-cli/bin/jest.js"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.0",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "jest": "^29.0.0",
+    "rollup": "^4.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-native": ">=0.70.0",
+    "expo-sensors": ">=13.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-native": { "optional": true },
+    "expo-sensors": { "optional": true }
+  },
+  "keywords": [
+    "sensor-fusion",
+    "kalman-filter",
+    "accelerometer",
+    "gyroscope",
+    "barometer",
+    "context-detection",
+    "activity-recognition",
+    "environment-mapping",
+    "spatial-awareness",
+    "attention-estimation",
+    "arousal-detection",
+    "imu-fusion",
+    "complementary-filter",
+    "device-sensors",
+    "react-native",
+    "web-sensors",
+    "real-time",
+    "privacy-preserving",
+    "zero-dependencies",
+    "ultrasonic-ranging"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
